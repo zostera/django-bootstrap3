@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **Breaking:** Raise the Python floor from 3.11 to 3.11.5. soupsieve 4, which carries the fix for four denial-of-service advisories, requires 3.11.5, so a floor of 3.11 forced the resolver to keep a vulnerable soupsieve on 3.11.0 through 3.11.4. Those four patch releases are from 2022 and 2023 and were never covered by our tests, which have only ever run the newest 3.11.
 - Add `.gitattributes` with `* text=auto`, so the repository stores text files with LF whatever the committing machine used. `.editorconfig` asked for this and could not enforce it.
 - Drop `max_line_length` for Python from `.editorconfig`. It said 88 while ruff enforces 120, so an editor honouring it flagged code that passes lint.
 
