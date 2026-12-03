@@ -20,6 +20,14 @@ copy always drifts out of sync with the files that actually enforce it.
   [endoflife.date/python](https://endoflife.date/python) and
   [endoflife.date/django](https://endoflife.date/django). Drop a cycle from the matrix as soon
   as it goes EOL — don't wait for a scheduled release to do it.
+- The Python floor may be a patch version, not just a cycle. `requires-python` bounds what the
+  resolver may choose for every supported interpreter, so one dependency that needs a later patch
+  release splits the lock: the newest version on new enough interpreters, an older one below. When
+  that older one is the version an advisory names, the advisory cannot be closed without raising the
+  floor. Prefer raising it to the patch release the dependency needs. CI only ever runs the newest
+  patch of each cycle, so the patches below the new floor were never tested anyway, and a floor we do
+  not test is a promise we cannot keep. Record it as a breaking change: it is one for anyone pinned
+  below it.
 - Always track Django's `main` branch in the matrix. Add a new Django release series
   (e.g. 6.1) alongside `main` as soon as `main` has diverged from it — i.e. once upstream
   cuts a `stable/X.Y.x` branch and `main` itself moves on to the next alpha. Don't wait for
